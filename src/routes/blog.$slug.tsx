@@ -2,7 +2,9 @@ import React, { useEffect } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowLeft, Calendar, Clock, Tag } from "lucide-react";
-import mermaid from "mermaid";
+// NOTE: mermaid is NOT imported at the top level — it uses browser-only APIs
+// (document, window) that crash Cloudflare Workers during SSR.
+// It is dynamically imported inside useEffect (client-only) below.
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { blogPosts } from "@/components/sections/Blog";
@@ -340,24 +342,28 @@ const TAG_COLORS: Record<string, string> = {
 function BlogPostPage() {
   const post = Route.useLoaderData();
   const otherPosts = blogPosts.filter((p) => p.slug !== post.slug);
-
-  // String.raw content doesn't need backtick unescaping
   const content = post.content;
 
   useEffect(() => {
-    mermaid.initialize({
-      startOnLoad: false,
-      theme: "neutral",
-      themeVariables: {
-        fontSize: "13px",
-        fontFamily: "ui-monospace, SFMono-Regular, monospace",
-      },
-      flowchart: { curve: "basis", padding: 20 },
-      sequence: { actorMargin: 40, width: 160, useMaxWidth: true },
+    // Dynamic import — mermaid only loads in the browser, never on the server.
+    // This prevents the Cloudflare Worker SSR crash caused by mermaid's use of
+    // browser-only globals (document.createElement, window, etc.).
+    import("mermaid").then((mod) => {
+      const mermaid = mod.default;
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: "neutral",
+        themeVariables: {
+          fontSize: "13px",
+          fontFamily: "ui-monospace, SFMono-Regular, monospace",
+        },
+        flowchart: { curve: "basis", padding: 20 },
+        sequence: { actorMargin: 40, width: 160, useMaxWidth: true },
+      });
+      setTimeout(() => {
+        mermaid.run({ querySelector: ".mermaid" });
+      }, 100);
     });
-    setTimeout(() => {
-      mermaid.run({ querySelector: ".mermaid" });
-    }, 100);
   }, [post.slug]);
 
   return (
