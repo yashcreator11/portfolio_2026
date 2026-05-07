@@ -11,7 +11,7 @@ import Skills from "@/components/sections/Skills";
 import Blog from "@/components/sections/Blog";
 import Contact from "@/components/sections/Contact";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/")(  {
   component: Index,
 });
 
@@ -20,8 +20,10 @@ function Index() {
 
   useEffect(() => {
     if (location.hash) {
-      const el = document.getElementById(location.hash);
-      if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 60);
+      // location.hash includes the leading "#" — strip it before querying
+      const id = location.hash.replace(/^#/, "");
+      const el = document.getElementById(id);
+      if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 60);
     }
   }, [location.hash]);
 

@@ -12,6 +12,15 @@ export default function Contact() {
 
   const EMAIL = 'yashkhandagale9619@gmail.com';
 
+  // ─────────────────────────────────────────────────────────────────────────────
+  // FORMSPREE SETUP (one-time, takes 2 minutes):
+  //   1. Go to https://formspree.io/register — free account, no credit card.
+  //   2. Click "New Form", name it "Portfolio Contact", set email to yashkhandagale9619@gmail.com
+  //   3. Copy the form ID from the URL (looks like "xpznkwqr") and paste it below.
+  // Until then, the form opens your mail client as a reliable fallback.
+  // ─────────────────────────────────────────────────────────────────────────────
+  const FORMSPREE_ID = 'YOUR_FORM_ID'; // ← replace with your actual Formspree form ID
+
   const copyEmail = () => {
     navigator.clipboard.writeText(EMAIL);
     setCopied(true);
@@ -28,10 +37,6 @@ export default function Contact() {
     setIsSubmitting(true);
 
     try {
-      // Using Formspree — replace YOUR_FORM_ID with the ID from formspree.io/new
-      // Sign up free at https://formspree.io, create a form, and paste the ID here.
-      const FORMSPREE_ID = 'YOUR_FORM_ID';
-
       if (FORMSPREE_ID === 'YOUR_FORM_ID') {
         // Fallback: mailto link when Formspree isn't configured yet
         const subject = encodeURIComponent(`Portfolio contact from ${formData.name}`);
@@ -39,7 +44,7 @@ export default function Contact() {
           `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
         );
         window.open(`mailto:${EMAIL}?subject=${subject}&body=${body}`, '_blank');
-        toast.success("Opening your mail client — hit send to reach me!");
+        toast.success('Opening your mail client — hit send to reach me!');
         setFormData({ name: '', email: '', message: '' });
         setIsSubmitting(false);
         return;
@@ -147,6 +152,7 @@ export default function Contact() {
               </a>
             ))}
 
+            {/* Resume download — place Yash_Khandagale_Resume.pdf in your /public folder */}
             <a
               href="/Yash_Khandagale_Resume.pdf"
               download
@@ -211,7 +217,7 @@ export default function Contact() {
                 )}
               </button>
               <p className="text-[11px] font-mono text-muted-foreground/60 text-center">
-                Powered by Formspree · messages go straight to my inbox
+                Messages go straight to my inbox
               </p>
             </form>
           </motion.div>

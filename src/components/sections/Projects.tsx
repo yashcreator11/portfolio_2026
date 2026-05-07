@@ -83,7 +83,7 @@ const projects: Project[] = [
     desc: 'Role-based platform where companies post jobs and candidates upload PDF resumes. Flask microservice computes NLP match scores with separate company and candidate dashboards.',
     category: ['AI', 'Web'],
     stack: ['React', 'Flask', 'MongoDB', 'PyPDF2', 'NLP'],
-    github: 'https://github.com/yashkhandagale-dotcom',
+    // github: undefined, // repo not yet public — remove this line and add the real URL when ready
     icon: Brain,
     gradient: 'from-violet-500/20 to-purple-500/20',
   },
@@ -94,7 +94,7 @@ const projects: Project[] = [
     desc: 'Helm-managed K8s cluster with GitHub Actions CI/CD, NGINX Ingress path-based routing, and HPA auto-scaling — full GitOps workflow on a local cluster.',
     category: ['DevOps'],
     stack: ['Kubernetes', 'Helm', 'GitHub Actions', 'Docker', 'NGINX'],
-    github: 'https://github.com/yashkhandagale-dotcom',
+    // github: undefined, // repo not yet public — remove this line and add the real URL when ready
     icon: Layers,
     gradient: 'from-emerald-500/20 to-teal-500/20',
   },
@@ -105,7 +105,7 @@ const projects: Project[] = [
     desc: 'XGBoost model predicting loan default with 86% ROC-AUC, using SMOTE for class imbalance handling and advanced feature engineering on financial datasets.',
     category: ['AI'],
     stack: ['Python', 'XGBoost', 'SMOTE', 'Scikit-learn'],
-    github: 'https://github.com/yashkhandagale-dotcom',
+    // github: undefined, // repo not yet public — remove this line and add the real URL when ready
     icon: Brain,
     gradient: 'from-rose-500/20 to-pink-500/20',
   },
@@ -116,7 +116,7 @@ const projects: Project[] = [
     desc: 'Java desktop application with persistent storage paired with a JSP web portal on Apache Tomcat, integrated email workflows, and SOLID-driven architecture.',
     category: ['Web'],
     stack: ['Java', 'JSP', 'Tomcat', 'JDBC'],
-    github: 'https://github.com/yashkhandagale-dotcom',
+    // github: undefined, // repo not yet public — remove this line and add the real URL when ready
     icon: Code2,
     gradient: 'from-yellow-500/20 to-orange-500/20',
   },
