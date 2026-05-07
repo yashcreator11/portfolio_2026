@@ -9,16 +9,26 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('dark');
+function getInitialTheme(): Theme {
+  // This runs on the client only (useState initializer is not called on SSR).
+  // The inline script in __root.tsx already applied the class before paint;
+  // we just need to read the same value so React state matches the DOM.
+  try {
+    const stored = localStorage.getItem('theme') as Theme | null;
+    if (stored === 'light' || stored === 'dark') return stored;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  } catch {
+    return 'dark';
+  }
+}
 
-  useEffect(() => {
-    const stored = (typeof window !== 'undefined' ? localStorage.getItem('theme') : null) as Theme | null;
-    const initial: Theme =
-      stored ??
-      (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    setTheme(initial);
-  }, []);
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  // Use a lazy initializer so we read localStorage once, synchronously,
+  // on mount — avoiding the extra re-render that the useEffect approach caused.
+  const [theme, setTheme] = useState<Theme>(() => {
+    if (typeof window === 'undefined') return 'dark'; // SSR default
+    return getInitialTheme();
+  });
 
   useEffect(() => {
     const root = document.documentElement;

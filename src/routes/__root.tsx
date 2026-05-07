@@ -4,6 +4,11 @@ import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
 
+// ─── DEPLOYMENT URL ──────────────────────────────────────────────────────────
+// Replace this with your actual live domain once deployed (no trailing slash).
+// Used for og:url and og:image so social previews work correctly.
+const SITE_URL = "https://yashkhandagale.dev"; // ← update to your real domain
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -34,12 +39,27 @@ export const Route = createRootRoute({
       { title: "Yash Khandagale — Software Engineer · Distributed Systems & IoT" },
       { name: "description", content: "Yash Khandagale builds distributed systems, ESP32 firmware, Kubernetes platforms, and AI pipelines that ship to production." },
       { name: "author", content: "Yash Khandagale" },
+      // Open Graph — social sharing
       { property: "og:title", content: "Yash Khandagale — Software Engineer" },
       { property: "og:description", content: "Distributed systems, IoT firmware, AI pipelines, K8s clusters." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: SITE_URL },
+      // og:image — place a 1200×630 PNG at public/og-image.png and uncomment:
+      // { property: "og:image", content: `${SITE_URL}/og-image.png` },
+      // { property: "og:image:width", content: "1200" },
+      // { property: "og:image:height", content: "630" },
+      // Twitter card
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Yash Khandagale — Software Engineer" },
+      { name: "twitter:description", content: "Distributed systems, IoT firmware, AI pipelines, K8s clusters." },
+      // { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
     ],
-    links: [{ rel: "stylesheet", href: appCss }],
+    links: [
+      { rel: "stylesheet", href: appCss },
+      // Favicon — place favicon.ico or favicon.svg in /public and uncomment:
+      // { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      // { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -51,6 +71,26 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
+        {/*
+          Inline script — runs synchronously before first paint to apply the
+          saved theme class. Prevents the white flash on dark-mode page load.
+          It's intentionally tiny and has no external dependencies.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+(function(){
+  try {
+    var t = localStorage.getItem('theme');
+    if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.classList.add(t);
+  } catch(e) {
+    document.documentElement.classList.add('dark');
+  }
+})();
+            `.trim(),
+          }}
+        />
       </head>
       <body>
         {children}
