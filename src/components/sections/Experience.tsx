@@ -18,6 +18,7 @@ const experiences = [
       'Built the React (TypeScript) frontend — device management UI, signal dashboards (Recharts), AI Root Cause Analysis module (LLaMA/Gemini + Qdrant RAG), report exports (CSV/PDF/Excel).',
       'Developed layered C++ firmware for ESP32 Edge Gateway — Modbus TCP/RTU, OPC-UA; OTA firmware updates replacing simulated data with live hardware input.',
       'Containerized all services with Docker Compose; ran k6 load tests and implemented rate limiting validated under concurrent user load.',
+      'Set up SonarQube for code quality analysis and integrated GitHub Actions with SonarCloud for automated quality checks on every push.',
     ],
   },
   {
@@ -94,7 +95,7 @@ export default function Experience() {
                       <h3 className="font-display font-bold text-base sm:text-lg leading-snug">{exp.title}</h3>
                       <p className="text-primary font-medium text-sm mt-0.5">{exp.company}</p>
                     </div>
-                    <div className="flex flex-row flex-wrap items-center gap-x-3 gap-y-1 sm:flex-col sm:items-end sm:gap-1 flex-shrink-0">
+                    <div className="flex flex-row flex-wrap items-center gap-x-3 gap-y-1 sm:flex-col sm:items-end sm:gap-1 shrink-0">
                       <span className="font-mono text-xs text-muted-foreground">{exp.period}</span>
                       <span className="font-mono text-xs text-muted-foreground">{exp.location}</span>
                       <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-mono ${exp.type === 'full-time' ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground'}`}>
@@ -106,7 +107,7 @@ export default function Experience() {
                   <ul className="space-y-2">
                     {exp.bullets.map((b, bi) => (
                       <li key={bi} className="flex items-start gap-2 text-sm text-muted-foreground">
-                        <span className="text-primary/60 mt-1 flex-shrink-0 text-xs">→</span>
+                        <span className="text-primary/60 mt-1 shrink-0 text-xs">→</span>
                         <span className="leading-relaxed min-w-0">{b}</span>
                       </li>
                     ))}
@@ -140,7 +141,7 @@ export default function Experience() {
             <p className="font-mono text-xs text-primary/60 mb-3">// certifications & leadership</p>
             {certifications.map((c) => (
               <div key={c.title} className="flex items-start gap-2 mb-3">
-                <Award className="w-3.5 h-3.5 text-primary flex-shrink-0 mt-0.5" />
+                <Award className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
                 <div className="min-w-0">
                   <p className="text-sm font-medium leading-snug">{c.title}</p>
                   <p className="font-mono text-xs text-muted-foreground mt-0.5">{c.issuer} · {c.date}</p>
