@@ -19,7 +19,7 @@ export default function Contact() {
   //   3. Copy the form ID from the URL (looks like "xpznkwqr") and paste it below.
   // Until then, the form opens your mail client as a reliable fallback.
   // ─────────────────────────────────────────────────────────────────────────────
-  const FORMSPREE_ID = 'YOUR_FORM_ID'; // ← replace with your actual Formspree form ID
+  const FORMSPREE_ID = 'mnjwoaja'; // ← replace with your actual Formspree form ID
 
   const copyEmail = () => {
     navigator.clipboard.writeText(EMAIL);
@@ -37,18 +37,6 @@ export default function Contact() {
     setIsSubmitting(true);
 
     try {
-      if (FORMSPREE_ID === 'YOUR_FORM_ID') {
-        // Fallback: mailto link when Formspree isn't configured yet
-        const subject = encodeURIComponent(`Portfolio contact from ${formData.name}`);
-        const body = encodeURIComponent(
-          `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
-        );
-        window.open(`mailto:${EMAIL}?subject=${subject}&body=${body}`, '_blank');
-        toast.success('Opening your mail client — hit send to reach me!');
-        setFormData({ name: '', email: '', message: '' });
-        setIsSubmitting(false);
-        return;
-      }
 
       const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
         method: 'POST',
@@ -116,7 +104,7 @@ export default function Contact() {
               onClick={copyEmail}
               className="w-full flex items-center gap-3 sm:gap-4 p-4 rounded-lg glass-card hover:border-primary/40 transition-all group text-left min-w-0"
             >
-              <div className="p-2.5 rounded border border-primary/20 bg-primary/5 group-hover:bg-primary/10 transition-all flex-shrink-0">
+              <div className="p-2.5 rounded border border-primary/20 bg-primary/5 group-hover:bg-primary/10 transition-all shrink-0">
                 <Mail className="w-4 h-4 text-primary" />
               </div>
               <div className="flex-1 min-w-0">
@@ -124,9 +112,9 @@ export default function Contact() {
                 <p className="text-sm font-medium truncate">{EMAIL}</p>
               </div>
               {copied ? (
-                <Check className="w-4 h-4 text-primary flex-shrink-0" />
+                <Check className="w-4 h-4 text-primary shrink-0" />
               ) : (
-                <Copy className="w-4 h-4 text-muted-foreground group-hover:text-primary flex-shrink-0 transition-colors" />
+                <Copy className="w-4 h-4 text-muted-foreground group-hover:text-primary shrink-0 transition-colors" />
               )}
             </button>
 
@@ -142,7 +130,7 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 sm:gap-4 p-4 rounded-lg glass-card hover:border-primary/40 transition-all group min-w-0"
               >
-                <div className="p-2.5 rounded border border-primary/20 bg-primary/5 group-hover:bg-primary/10 transition-all flex-shrink-0">
+                <div className="p-2.5 rounded border border-primary/20 bg-primary/5 group-hover:bg-primary/10 transition-all shrink-0">
                   <s.icon className="w-4 h-4 text-primary" />
                 </div>
                 <div className="min-w-0 flex-1">
