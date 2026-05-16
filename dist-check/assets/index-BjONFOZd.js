@@ -384,7 +384,7 @@ function Hero() {
                 /* @__PURE__ */ jsxRuntimeExports.jsxs(
                   "a",
                   {
-                    href: "/Yash_Khandagale_Resume.pdf",
+                    href: "/Yash_Khandagale_Resume_v2.pdf",
                     download: true,
                     className: "flex items-center gap-2 px-5 py-2.5 rounded border border-border text-foreground/80 text-sm font-semibold hover:border-primary/50 hover:text-foreground transition-all",
                     children: [
@@ -1146,8 +1146,8 @@ function Contact() {
     }
     setIsSubmitting(true);
     try {
-      const FORMSPREE_ID = "YOUR_FORM_ID";
-      if (FORMSPREE_ID === "YOUR_FORM_ID") {
+      const FORMSPREE_ID = "mnjwoaja";
+      if (FORMSPREE_ID === "mnjwoaja") {
         const subject = encodeURIComponent(`Portfolio contact from ${formData.name}`);
         const body = encodeURIComponent(
           `Name: ${formData.name}
@@ -1255,7 +1255,7 @@ ${formData.message}`
               /* @__PURE__ */ jsxRuntimeExports.jsxs(
                 "a",
                 {
-                  href: "/Yash_Khandagale_Resume.pdf",
+                  href: "/Yash_Khandagale_Resume_v2.pdf",
                   download: true,
                   className: "flex items-center justify-center gap-2 p-4 rounded-lg border border-primary/40 text-primary font-mono text-sm hover:bg-primary/10 transition-all",
                   children: [

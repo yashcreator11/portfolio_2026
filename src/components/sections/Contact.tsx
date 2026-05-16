@@ -140,9 +140,9 @@ export default function Contact() {
               </a>
             ))}
 
-            {/* Resume download — place Yash_Khandagale_Resume.pdf in your /public folder */}
+            {/* Resume download — place Yash_Khandagale_Resume_v2.pdf in your /public folder */}
             <a
-              href="/Yash_Khandagale_Resume.pdf"
+              href="/Yash_Khandagale_Resume_v2.pdf"
               download
               className="flex items-center justify-center gap-2 p-4 rounded-lg border border-primary/40 text-primary font-mono text-sm hover:bg-primary/10 transition-all"
             >
