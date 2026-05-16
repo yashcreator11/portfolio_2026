@@ -107,7 +107,7 @@ export default function Navbar() {
                 {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
               <a
-                href="/Yash_Khandagale_Resume.pdf"
+                href="/Yash_Khandagale_Resume_v2.pdf"
                 download
                 className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded border border-primary/40 text-primary text-sm font-mono hover:bg-primary/10 hover:border-primary transition-all"
               >
@@ -149,7 +149,7 @@ export default function Navbar() {
                 </motion.button>
               ))}
               <a
-                href="/Yash_Khandagale_Resume.pdf"
+                href="/Yash_Khandagale_Resume_v2.pdf"
                 download
                 className="mt-4 flex items-center justify-center gap-2 py-3 px-4 rounded border border-primary/40 text-primary text-sm font-mono hover:bg-primary/10 transition-all"
               >

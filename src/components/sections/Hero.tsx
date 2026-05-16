@@ -269,7 +269,7 @@ export default function Hero() {
                 <ArrowRight className="w-4 h-4" />
               </button>
               <a
-                href="/Yash_Khandagale_Resume.pdf"
+                href="/Yash_Khandagale_Resume_v2.pdf"
                 download
                 className="flex items-center gap-2 px-5 py-2.5 rounded border border-border text-foreground/80 text-sm font-semibold hover:border-primary/50 hover:text-foreground transition-all"
               >
