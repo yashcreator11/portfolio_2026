@@ -36,12 +36,12 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Yash Khandagale — Software Engineer · Distributed Systems & IoT" },
-      { name: "description", content: "Yash Khandagale builds distributed systems, ESP32 firmware, Kubernetes platforms, and AI pipelines that ship to production." },
+      { title: "Yash Khandagale — Software Engineer · Microservices & Full-Stack" },
+      { name: "description", content: "Yash Khandagale builds microservices, full-stack web apps, and backend systems that ship to production." },
       { name: "author", content: "Yash Khandagale" },
       // Open Graph — social sharing
       { property: "og:title", content: "Yash Khandagale — Software Engineer" },
-      { property: "og:description", content: "Distributed systems, IoT firmware, AI pipelines, K8s clusters." },
+      { property: "og:description", content: "Microservices, full-stack apps, and backend systems that ship to production." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL },
       // og:image — place a 1200×630 PNG at public/og-image.png and uncomment:
@@ -51,7 +51,7 @@ export const Route = createRootRoute({
       // Twitter card
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Yash Khandagale — Software Engineer" },
-      { name: "twitter:description", content: "Distributed systems, IoT firmware, AI pipelines, K8s clusters." },
+      { name: "twitter:description", content: "Microservices, full-stack apps, and backend systems that ship to production." },
       // { name: "twitter:image", content: `${SITE_URL}/og-image.png` },
     ],
     links: [

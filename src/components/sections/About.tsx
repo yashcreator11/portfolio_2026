@@ -1,32 +1,32 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { Cpu, BarChart3, Layers, Wifi } from 'lucide-react';
+import { Layers, GitBranch, Code2, FlaskConical } from 'lucide-react';
 
 const domains = [
   {
     icon: Layers,
     title: 'Distributed Systems',
     desc: 'Microservice architectures with event-driven data flows, resilience patterns, and clean service boundaries.',
-    stack: 'ASP.NET Core · RabbitMQ · Clean Architecture · Polly',
+    stack: 'ASP.NET Core · RabbitMQ · Clean Architecture · EF Core',
   },
   {
-    icon: BarChart3,
-    title: 'DevOps & Infrastructure',
-    desc: 'Containerized deployments, Kubernetes clusters, CI/CD pipelines, and production observability stacks.',
-    stack: 'Docker · Kubernetes · GitHub Actions · OpenTelemetry',
+    icon: GitBranch,
+    title: 'DevOps & CI/CD',
+    desc: 'Containerized deployments, automated pipelines, and static analysis gates that keep quality high release after release.',
+    stack: 'Docker · GitHub Actions · SonarCloud · k6',
   },
   {
-    icon: Cpu,
-    title: 'AI Systems',
-    desc: 'RAG pipelines, LLM integration, and vector search — wired into real products, not demos.',
-    stack: 'LLaMA · Gemini · Qdrant · Groq API',
+    icon: Code2,
+    title: 'Full-Stack Development',
+    desc: 'React (TypeScript) frontends wired to REST APIs — dashboards, report exports, and role-based access built in.',
+    stack: 'React · TypeScript · Recharts · REST APIs',
   },
   {
-    icon: Wifi,
-    title: 'Industrial IoT',
-    desc: 'Edge firmware to cloud — ESP32 gateways, industrial protocols, and live hardware signal acquisition.',
-    stack: 'ESP32 · ModbusTCP · OPC-UA · InfluxDB',
+    icon: FlaskConical,
+    title: 'Testing & Observability',
+    desc: 'Integration-tested services with in-memory mocking, distributed tracing, and structured metrics from day one.',
+    stack: 'xUnit · EF Core In-Memory · OpenTelemetry · Jaeger',
   },
 ];
 
@@ -87,9 +87,9 @@ export default function About() {
           className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4"
         >
           {[
-            { num: '14+', label: 'K8s bugs fixed & documented' },
-            { num: '10+', label: 'microservices in production' },
-            { num: '4', label: 'industrial protocols integrated' },
+            { num: '500+', label: 'concurrent connections handled' },
+            { num: '80%+', label: 'test coverage shipped' },
+            { num: '<50ms', label: 'p95 API latency' },
             { num: '86%', label: 'ROC-AUC on credit risk ML' },
           ].map((stat, i) => (
             <motion.div

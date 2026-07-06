@@ -13,7 +13,7 @@ export const Route = createFileRoute("/blog")({
       {
         name: "description",
         content:
-          "Notes on distributed systems, DevOps, AI pipelines, and IoT firmware by Yash Khandagale.",
+          "Notes on distributed systems, DevOps, and backend engineering by Yash Khandagale.",
       },
     ],
   }),

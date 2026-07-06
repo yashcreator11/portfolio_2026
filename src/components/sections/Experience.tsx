@@ -6,19 +6,17 @@ import { Award } from 'lucide-react';
 const experiences = [
   {
     title: 'Software Engineer',
-    company: 'Wonderbiz Technologies Pvt. Ltd.',
-    location: 'Thane, India',
+    location: 'Remote-friendly · India',
     period: 'Oct 2025 – Present',
     type: 'full-time',
     bullets: [
-      'Built the Device Service microservice (ASP.NET Core) — REST APIs for device onboarding, CRUD, and real-time signal acquisition from industrial hardware over ModbusTCP.',
-      'Designed the RabbitMQ pub/sub pipeline connecting Device → Asset services, replacing synchronous coupling with reliable async event-driven messaging.',
-      'Implemented JWT + RBAC (Admin/Engineer roles) and Polly-based retry + circuit breaker for inter-service HTTP resilience across the microservice mesh.',
-      'Set up OpenTelemetry distributed tracing with Jaeger and custom API logging middleware persisting request/response metrics to SQL Server via EF Core.',
-      'Built the React (TypeScript) frontend — device management UI, signal dashboards (Recharts), AI Root Cause Analysis module (LLaMA/Gemini + Qdrant RAG), report exports (CSV/PDF/Excel).',
-      'Developed layered C++ firmware for ESP32 Edge Gateway — Modbus TCP/RTU, OPC-UA; OTA firmware updates replacing simulated data with live hardware input.',
-      'Containerized all services with Docker Compose; ran k6 load tests and implemented rate limiting validated under concurrent user load.',
-      'Set up SonarQube for code quality analysis and integrated GitHub Actions with SonarCloud for automated quality checks on every push.',
+      'Architected REST APIs (ASP.NET Core) handling 500+ concurrent connections, with clean separation across domain, application, and infrastructure layers.',
+      'Designed a RabbitMQ pub/sub event mesh with Polly-based retry and circuit-breaker patterns, eliminating inter-service failure cascades under 200 req/s sustained load.',
+      'Implemented JWT + RBAC and set up OpenTelemetry distributed tracing with Jaeger, holding p95 API latency under 50ms.',
+      'Built a React (TypeScript) frontend with live dashboards (~1,000 data points/sec via Recharts), CSV/PDF/Excel report exports, and a 2FA-secured RBAC system.',
+      'Wrote xUnit integration tests with EF Core in-memory mocking, achieving 80%+ test coverage.',
+      'Containerized services with Docker Compose and load-tested at 500 virtual users using k6.',
+      'Integrated SonarCloud static analysis into a GitHub Actions CI pipeline enforcing quality gates on every push; delivered across 2-week Agile sprints with daily standups.',
     ],
   },
   {
@@ -77,7 +75,7 @@ export default function Experience() {
           <div className="space-y-8">
             {experiences.map((exp, i) => (
               <motion.div
-                key={exp.company + exp.period}
+                key={exp.title + exp.period}
                 initial={{ opacity: 0, x: -20 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.5, delay: i * 0.15 }}
@@ -93,7 +91,9 @@ export default function Experience() {
                   <div className="flex flex-col gap-2 mb-4 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
                     <div className="min-w-0">
                       <h3 className="font-display font-bold text-base sm:text-lg leading-snug">{exp.title}</h3>
-                      <p className="text-primary font-medium text-sm mt-0.5">{exp.company}</p>
+                      {'company' in exp && exp.company && (
+                        <p className="text-primary font-medium text-sm mt-0.5">{exp.company}</p>
+                      )}
                     </div>
                     <div className="flex flex-row flex-wrap items-center gap-x-3 gap-y-1 sm:flex-col sm:items-end sm:gap-1 shrink-0">
                       <span className="font-mono text-xs text-muted-foreground">{exp.period}</span>

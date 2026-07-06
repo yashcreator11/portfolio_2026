@@ -5,12 +5,14 @@ import { Menu, X, Sun, Moon, Download } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
 import { cn } from '@/lib/utils';
 
+const BLOG_URL = 'https://blog.yashkhandagale.in';
+
 const navLinks = [
   { name: 'About', id: 'about' },
   { name: 'Projects', id: 'projects' },
   { name: 'Experience', id: 'experience' },
   { name: 'Skills', id: 'skills' },
-  { name: 'Blog', id: 'blog', route: '/blog' },
+  { name: 'Blog', id: 'blog', external: true, href: BLOG_URL },
   { name: 'Contact', id: 'contact' },
 ];
 
@@ -46,10 +48,6 @@ export default function Navbar() {
 
   const goTo = (link: typeof navLinks[number]) => {
     setIsOpen(false);
-    if (link.route) {
-      navigate({ to: link.route });
-      return;
-    }
     if (!onHome) {
       navigate({ to: '/', hash: link.id });
       return;
@@ -81,7 +79,20 @@ export default function Navbar() {
 
             <div className="hidden md:flex items-center gap-1">
               {navLinks.map((link) => {
-                const isActive = link.route ? location.pathname.startsWith(link.route) : (onHome && activeSection === link.id);
+                if (link.external) {
+                  return (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-1.5 rounded text-sm font-mono transition-all duration-200 text-muted-foreground hover:text-foreground"
+                    >
+                      {link.name} ↗
+                    </a>
+                  );
+                }
+                const isActive = onHome && activeSection === link.id;
                 return (
                   <button
                     key={link.name}
@@ -135,19 +146,36 @@ export default function Navbar() {
             className="fixed inset-0 z-40 md:hidden bg-background/95 backdrop-blur-xl pt-16"
           >
             <div className="container-custom py-8 flex flex-col gap-2">
-              {navLinks.map((link, i) => (
-                <motion.button
-                  key={link.name}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                  onClick={() => goTo(link)}
-                  className="flex items-center gap-3 py-3 px-4 rounded border border-border/40 text-left text-sm font-mono text-muted-foreground hover:text-primary hover:border-primary/40 transition-all"
-                >
-                  <span className="text-primary/40">0{i + 1}</span>
-                  {link.name}
-                </motion.button>
-              ))}
+              {navLinks.map((link, i) =>
+                link.external ? (
+                  <motion.a
+                    key={link.name}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.05 }}
+                    onClick={() => setIsOpen(false)}
+                    className="flex items-center gap-3 py-3 px-4 rounded border border-border/40 text-left text-sm font-mono text-muted-foreground hover:text-primary hover:border-primary/40 transition-all"
+                  >
+                    <span className="text-primary/40">0{i + 1}</span>
+                    {link.name} ↗
+                  </motion.a>
+                ) : (
+                  <motion.button
+                    key={link.name}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.05 }}
+                    onClick={() => goTo(link)}
+                    className="flex items-center gap-3 py-3 px-4 rounded border border-border/40 text-left text-sm font-mono text-muted-foreground hover:text-primary hover:border-primary/40 transition-all"
+                  >
+                    <span className="text-primary/40">0{i + 1}</span>
+                    {link.name}
+                  </motion.button>
+                )
+              )}
               <a
                 href="/Yash_Khandagale_Resume_v2.pdf"
                 download

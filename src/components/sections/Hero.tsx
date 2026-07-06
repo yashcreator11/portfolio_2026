@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Github, Linkedin, Mail, Download } from 'lucide-react';
 
-const TYPEWRITER_WORDS = ['microservices', 'IoT firmware', 'real-time pipelines', 'AI systems', 'K8s clusters'];
-const TECH_PILLS = ['ASP.NET Core', 'Kubernetes', 'RabbitMQ', 'React', 'LLaMA', 'ESP32', 'InfluxDB', 'Qdrant', 'OpenTelemetry', 'Docker', 'ModbusTCP', 'OPC-UA'];
+const TYPEWRITER_WORDS = ['microservices', 'REST APIs', 'event-driven systems', 'full-stack apps', 'backend services'];
+const TECH_PILLS = ['ASP.NET Core', 'React', 'RabbitMQ', 'SQL Server', 'MongoDB', 'InfluxDB', 'Docker', 'GitHub Actions', 'OpenTelemetry', 'SonarCloud', 'k6'];
 
 function SystemDiagram() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -16,23 +16,23 @@ function SystemDiagram() {
     if (!ctx) return;
 
     const nodes = [
-      { id: 'esp32', label: 'ESP32', x: 0.08, y: 0.5, color: '#00D4FF' },
-      { id: 'device', label: 'Device Svc', x: 0.28, y: 0.3, color: '#00D4FF' },
+      { id: 'client', label: 'Client', x: 0.08, y: 0.5, color: '#00D4FF' },
+      { id: 'gateway', label: 'API Gateway', x: 0.28, y: 0.3, color: '#00D4FF' },
       { id: 'rabbit', label: 'RabbitMQ', x: 0.5, y: 0.5, color: '#00D4FF' },
-      { id: 'asset', label: 'Asset Svc', x: 0.72, y: 0.3, color: '#00D4FF' },
-      { id: 'influx', label: 'InfluxDB', x: 0.88, y: 0.18, color: '#00D4FF' },
-      { id: 'ai', label: 'AI / RCA', x: 0.72, y: 0.72, color: '#00D4FF' },
+      { id: 'serviceA', label: 'Service A', x: 0.72, y: 0.3, color: '#00D4FF' },
+      { id: 'db', label: 'SQL Server', x: 0.88, y: 0.18, color: '#00D4FF' },
+      { id: 'serviceB', label: 'Service B', x: 0.72, y: 0.72, color: '#00D4FF' },
       { id: 'frontend', label: 'React UI', x: 0.92, y: 0.5, color: '#00D4FF' },
     ];
 
     const edges = [
-      { from: 'esp32', to: 'device' },
-      { from: 'device', to: 'rabbit' },
-      { from: 'rabbit', to: 'asset' },
-      { from: 'asset', to: 'influx' },
-      { from: 'rabbit', to: 'ai' },
-      { from: 'asset', to: 'frontend' },
-      { from: 'ai', to: 'frontend' },
+      { from: 'client', to: 'gateway' },
+      { from: 'gateway', to: 'rabbit' },
+      { from: 'rabbit', to: 'serviceA' },
+      { from: 'serviceA', to: 'db' },
+      { from: 'rabbit', to: 'serviceB' },
+      { from: 'serviceA', to: 'frontend' },
+      { from: 'serviceB', to: 'frontend' },
     ];
 
     let particles: Array<{ edge: number; t: number; speed: number }> = [];
@@ -243,7 +243,7 @@ export default function Hero() {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="text-muted-foreground text-base sm:text-lg max-w-lg mb-3 leading-relaxed"
             >
-              I design and ship <TypewriterText /> — from ESP32 firmware to Kubernetes clusters to AI pipelines.
+              I design and ship <TypewriterText /> — from clean API layers to resilient, event-driven pipelines that hold up under real load.
             </motion.p>
 
             <motion.p
@@ -252,7 +252,7 @@ export default function Hero() {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="text-muted-foreground/60 text-sm font-mono mb-8"
             >
-              Mumbai, India · Wonderbiz Technologies
+              Mumbai, India · Software Engineer
             </motion.p>
 
             <motion.div
@@ -323,7 +323,7 @@ export default function Hero() {
                 <div className="w-2.5 h-2.5 rounded-full bg-red-500/40" />
                 <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/40" />
                 <div className="w-2.5 h-2.5 rounded-full bg-green-500/40" />
-                <span className="ml-2 font-mono text-xs text-muted-foreground">wMind — system topology</span>
+                <span className="ml-2 font-mono text-xs text-muted-foreground">system topology</span>
               </div>
               <div className="h-[280px] lg:h-[320px]">
                 <SystemDiagram />

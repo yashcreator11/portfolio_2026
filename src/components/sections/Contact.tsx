@@ -88,7 +88,7 @@ export default function Contact() {
             Let's solve it together.
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto sm:mx-0 leading-relaxed text-sm sm:text-base">
-            Open to full-time roles in distributed systems, backend engineering, DevOps, or industrial IoT. Remote-friendly.
+            Open to full-time roles in distributed systems, backend engineering, or DevOps. Remote-friendly.
           </p>
         </motion.div>
 

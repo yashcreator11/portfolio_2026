@@ -2,8 +2,9 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Link } from "@tanstack/react-router";
-import { ArrowRight, Calendar, Clock } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+
+const BLOG_URL = "https://blog.yashkhandagale.in";
 
 export interface BlogPost {
   slug: string;
@@ -932,14 +933,9 @@ export const blogPosts: BlogPost[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Blog section component (used on the homepage)
+// Blog section component (used on the homepage) — teaser linking out to the
+// external blog at blog.yashkhandagale.in
 // ---------------------------------------------------------------------------
-
-const TAG_COLORS: Record<string, string> = {
-  Architecture: "bg-blue-500/10 border-blue-500/30 text-blue-600 dark:text-blue-400",
-  DevOps: "bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400",
-  AI: "bg-violet-500/10 border-violet-500/30 text-violet-600 dark:text-violet-400",
-};
 
 export default function Blog() {
   const ref = useRef(null);
@@ -954,68 +950,27 @@ export default function Blog() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4"
+          className="max-w-2xl"
         >
-          <div>
-            <span className="font-mono text-xs text-primary tracking-widest uppercase">
-              // writing
-            </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mt-2 mb-4">
-              Notes from the trenches
-            </h2>
-            <div className="accent-line w-24" />
-          </div>
-          <Link
-            to="/blog"
-            className="inline-flex items-center gap-2 font-mono text-sm text-primary hover:text-primary/80 transition-colors"
+          <span className="font-mono text-xs text-primary tracking-widest uppercase">
+            // writing
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mt-2 mb-4">
+            Notes from the trenches
+          </h2>
+          <div className="accent-line w-24 mb-6" />
+          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-8">
+            Long-form posts on distributed systems, backend engineering, and DevOps — published on my blog.
+          </p>
+          <a
+            href={BLOG_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-all hover:shadow-lg hover:shadow-primary/25"
           >
-            View all posts <ArrowRight className="w-4 h-4" />
-          </Link>
+            Read the blog <ArrowRight className="w-4 h-4" />
+          </a>
         </motion.div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {blogPosts.map((post, i) => (
-            <motion.article
-              key={post.slug}
-              initial={{ opacity: 0, y: 24 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              whileHover={{ y: -4 }}
-              className="glass-card rounded-xl p-6 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 flex flex-col group"
-            >
-              <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-                <span
-                  className={`px-2.5 py-0.5 rounded-full border font-mono text-[11px] ${
-                    TAG_COLORS[post.tag] ?? "bg-primary/10 border-primary/30 text-primary"
-                  }`}
-                >
-                  {post.tag}
-                </span>
-                <span className="flex items-center gap-1 font-mono text-[11px] text-muted-foreground">
-                  <Calendar className="w-3 h-3" /> {post.date}
-                </span>
-              </div>
-
-              <h3 className="font-display text-lg sm:text-xl font-bold leading-tight mb-3 group-hover:text-primary transition-colors">
-                {post.title}
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-3 flex-1">
-                {post.excerpt}
-              </p>
-              <div className="flex items-center gap-1 font-mono text-[11px] text-muted-foreground mb-4">
-                <Clock className="w-3 h-3" /> {post.readTime}
-              </div>
-
-              <Link
-                to="/blog/$slug"
-                params={{ slug: post.slug }}
-                className="inline-flex items-center gap-1.5 font-mono text-xs text-primary hover:gap-2.5 transition-all"
-              >
-                Read more <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </motion.article>
-          ))}
-        </div>
       </div>
     </section>
   );

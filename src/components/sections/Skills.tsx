@@ -5,11 +5,11 @@ import { useRef } from 'react';
 const skillGroups = [
   {
     label: 'Languages',
-    items: ['C# (.NET Core)', 'TypeScript', 'JavaScript', 'Python', 'C++ (PlatformIO)', 'Java', 'SQL'],
+    items: ['C# (.NET Core)', 'TypeScript', 'JavaScript', 'Python', 'Java', 'SQL'],
   },
   {
     label: 'Backend & APIs',
-    items: ['ASP.NET Core', 'Flask', 'Node.js', 'EF Core', 'Clean Architecture', 'Polly', 'REST APIs'],
+    items: ['ASP.NET Core', 'Django',  'EF Core', 'Clean Architecture', 'REST APIs'],
   },
   {
     label: 'Frontend',
@@ -17,27 +17,23 @@ const skillGroups = [
   },
   {
     label: 'Databases',
-    items: ['SQL Server', 'InfluxDB (time-series)', 'Qdrant (vector DB)', 'Redis', 'MongoDB', 'MySQL'],
+    items: ['SQL Server', 'InfluxDB', 'MongoDB', 'MySQL'],
   },
   {
-    label: 'Messaging & Protocols',
-    items: ['RabbitMQ', 'ModbusTCP', 'Modbus RTU', 'OPC-UA', 'SignalR', 'UDP Broadcast'],
+    label: 'Messaging & Real-Time',
+    items: ['RabbitMQ', 'SignalR'],
   },
   {
     label: 'DevOps & Cloud',
-    items: ['Docker', 'Docker Compose', 'Kubernetes', 'Helm', 'GitHub Actions (CI/CD)', 'NGINX', 'Cloudflare Workers'],
+    items: ['Docker', 'Docker Compose', 'GitHub Actions (CI/CD)', 'SonarCloud', 'k6 (Load Testing)'],
   },
   {
     label: 'Observability',
-    items: ['OpenTelemetry', 'Jaeger', 'Seq (structured logging)', 'k6 (load testing)', 'Swagger', 'Postman'],
+    items: ['OpenTelemetry', 'Swagger', 'Postman'],
   },
   {
-    label: 'AI / ML',
-    items: ['LLaMA (Groq)', 'Gemini API', 'Qdrant (RAG)', 'XGBoost', 'SMOTE', 'Scikit-learn', 'NLP'],
-  },
-  {
-    label: 'Embedded / IoT',
-    items: ['ESP32', 'Raspberry Pi', 'PlatformIO (C++)', 'OTA Firmware', 'GPIO/UART/RS-485', 'ISR/Interrupts'],
+    label: 'Testing',
+    items: ['xUnit', 'Integration Testing', 'EF Core In-Memory', 'pytest'],
   },
 ];
 
